@@ -1,0 +1,26 @@
+{% extends "blogs/base.html" %}
+{% load static %}
+{% block title %}登录 · 奶龙的小窝{% endblock %}
+
+{% block content %}
+<section class="card" style="max-width:440px;margin:0 auto;text-align:center;">
+  <img src="{% static 'blogs/img/mascot.jpg' %}" alt="奶龙" style="width:88px;height:88px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:var(--shadow-sm);">
+  <h1 style="margin-top:12px;">欢迎回来</h1>
+  <p class="muted">登录后可以发布文章、编辑自己的文章。</p>
+  {% if form.errors %}
+    <ul class="errorlist"><li>用户名或密码不正确，请重试。</li></ul>
+  {% endif %}
+  <form method="post" style="margin-top:20px;text-align:left;">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="form-group">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+      </div>
+    {% endfor %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;"><img class="ico" src="{% static 'blogs/img/mascot.png' %}" alt=""> 登录</button>
+    <a class="btn btn-ghost" href="{% url 'blogs:home' %}" style="width:100%;justify-content:center;margin-top:10px;">返回首页</a>
+  </form>
+</section>
+{% endblock %}

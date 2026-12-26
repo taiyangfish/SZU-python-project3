@@ -1,0 +1,27 @@
+{% extends "blogs/base.html" %}
+{% load static %}
+{% block title %}{% if mode == "edit" %}编辑文章{% else %}写新文章{% endif %} · 奶龙的小窝{% endblock %}
+
+{% block content %}
+<section class="card" style="max-width:720px;margin:0 auto;">
+  <p><a href="{% url 'blogs:home' %}">← 返回首页</a></p>
+  <h1>{% if mode == "edit" %}<img class="ico ico-lg" src="{% static 'blogs/img/mascot.png' %}" alt=""> 编辑文章{% else %}<img class="ico ico-lg" src="{% static 'blogs/img/mascot.png' %}" alt=""> 写新文章{% endif %}</h1>
+  {% if mode == "edit" %}
+    <p class="muted">正在编辑：{{ post.title }}（作者：{{ post.owner.username }}）</p>
+  {% endif %}
+  <form method="post" style="margin-top:20px;">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="form-group">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<p class="muted" style="margin:4px 0 0;">{{ field.help_text }}</p>{% endif %}
+        {% if field.errors %}{{ field.errors }}{% endif %}
+      </div>
+    {% endfor %}
+    {% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+    <button type="submit" class="btn btn-primary">{% if mode == "edit" %}<img class="ico" src="{% static 'blogs/img/mascot.png' %}" alt=""> 保存修改{% else %}<img class="ico" src="{% static 'blogs/img/mascot.png' %}" alt=""> 发布文章{% endif %}</button>
+    <a class="btn btn-ghost" href="{% url 'blogs:home' %}">取消</a>
+  </form>
+</section>
+{% endblock %}

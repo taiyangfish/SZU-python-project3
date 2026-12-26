@@ -1,0 +1,64 @@
+{% extends "blogs/base.html" %}
+{% load static %}
+{% block title %}{{ post.title }} · 奶龙的小窝{% endblock %}
+
+{% block content %}
+<style>
+  .article-head { text-align: center; padding-bottom: 8px; }
+  .article-head h1 { font-size: 34px; }
+  .article-head .meta { display: flex; justify-content: center; gap: 18px; color: var(--ink-2); font-size: 13px; flex-wrap: wrap; margin-top: 12px; }
+  .article-body {
+    white-space: pre-wrap; margin-top: 22px; font-size: 16.5px;
+    color: #3d3122; letter-spacing: .2px;
+  }
+  .article-body::first-letter { font-size: 2.2em; font-weight: 800; color: var(--accent-2); float: left; line-height: 1; margin: 6px 8px 0 0; }
+  .divider { border: none; border-top: 2px dashed rgba(255,159,67,.35); margin: 28px 0 20px; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .r-card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: var(--shadow-sm); transition: .2s; }
+  .r-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .r-card .t { font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .r-card .m { color: var(--ink-2); font-size: 12px; }
+  @media (max-width: 720px) { .related-grid { grid-template-columns: 1fr; } }
+</style>
+
+<article class="card">
+  <p><a href="{% url 'blogs:home' %}">← 返回首页</a></p>
+  <div class="article-head">
+    {% if post.category %}<span class="chip blue">{{ post.category }}</span>{% endif %}
+    <h1>{{ post.title }}</h1>
+    <div class="meta">
+      <span><img class="ico" src="{% static 'blogs/img/mascot.png' %}" alt=""> {{ post.owner.username }}</span>
+      <span><img class="ico" src="{% static 'blogs/img/mascot.png' %}" alt=""> {{ post.date_added|date:"Y-m-d H:i" }}</span>
+      <span><img class="ico" src="{% static 'blogs/img/mascot.png' %}" alt=""> {{ post.views }} 阅读</span>
+    </div>
+  </div>
+  <div class="article-body">{{ post.text }}</div>
+  <hr class="divider">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+    {% if user.is_authenticated and user == post.owner %}
+      <a class="btn btn-primary" href="{% url 'blogs:edit_post' post.pk %}"><img class="ico" src="{% static 'blogs/img/mascot.png' %}" alt=""> 编辑这篇文章</a>
+      <form method="post" action="{% url 'blogs:delete_post' post.pk %}" onsubmit="return confirm('确定删除这篇文章吗？');">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger"><img class="ico" src="{% static 'blogs/img/mascot.png' %}" alt=""> 删除</button>
+      </form>
+    {% elif not user.is_authenticated %}
+      <a class="btn" href="{% url 'blogs:login' %}"><img class="ico" src="{% static 'blogs/img/mascot.png' %}" alt=""> 登录后编辑</a>
+    {% endif %}
+    <a class="btn btn-ghost" style="margin-left:auto;" href="{% url 'blogs:home' %}"><img class="ico" src="{% static 'blogs/img/mascot.png' %}" alt=""> 回到首页</a>
+  </div>
+</article>
+
+{% if related %}
+<section>
+  <h2><img class="ico ico-lg" src="{% static 'blogs/img/mascot.png' %}" alt=""> 相关文章</h2>
+  <div class="related-grid">
+    {% for p in related %}
+      <a class="r-card" href="{% url 'blogs:post_detail' p.pk %}">
+        <div class="t">{{ p.title }}</div>
+        <div class="m">{{ p.date_added|date:"Y-m-d" }} · {{ p.views }} 阅读</div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

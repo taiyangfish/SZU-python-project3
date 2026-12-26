@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}奶龙的小窝 · 个人博客{% endblock %}</title>
+  {% load static %}
+  <link rel="icon" href="{% static 'blogs/img/mascot.jpg' %}">
+  <style>
+    :root {
+      --milk: #fff7d6;         /* 奶龙黄 */
+      --milk-2: #ffe9a8;
+      --belly: #fffdf3;        /* 白肚皮 */
+      --accent: #ff9f43;       /* 暖橙 */
+      --accent-2: #ff6b6b;     /* 珊瑚红 */
+      --leaf: #2ecc71;         /* 生机绿 */
+      --sky: #74b9ff;          /* 天空蓝 */
+      --ink: #4a3b2a;          /* 暖棕文字 */
+      --ink-2: #8a7a64;
+      --card: rgba(255,255,255,.82);
+      --line: rgba(74,59,42,.10);
+      --shadow: 0 10px 30px rgba(255,159,67,.16);
+      --shadow-sm: 0 4px 14px rgba(74,59,42,.08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      line-height: 1.75;
+      background:
+        radial-gradient(1200px 600px at 85% -10%, #fff3c9 0%, transparent 60%),
+        radial-gradient(900px 500px at -10% 20%, #ffe2c4 0%, transparent 55%),
+        linear-gradient(180deg, #fffaf0 0%, #fff4dd 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    a { color: var(--accent-2); text-decoration: none; transition: .2s; }
+    a:hover { color: #e0564f; }
+
+    /* ---------- top bar ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(255,247,214,.72);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1040px; margin: 0 auto; padding: 12px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: var(--ink); }
+    .brand:hover { color: var(--ink); }
+    .brand .avatar {
+      width: 38px; height: 38px; border-radius: 50%; overflow: hidden;
+      background: var(--milk-2); display: grid; place-items: center;
+      border: 2px solid #fff; box-shadow: var(--shadow-sm);
+    }
+    .brand .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .nav { display: flex; align-items: center; gap: 10px; font-size: 14px; flex-wrap: wrap; }
+    .nav .user { color: var(--ink-2); font-weight: 600; }
+    .nav form { display: inline; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 999px; border: none; cursor: pointer;
+      background: var(--card); color: var(--ink); font-size: 14px; font-family: inherit;
+      box-shadow: var(--shadow-sm); transition: .2s;
+    }
+    .pill:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .pill-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+
+    .container { max-width: 1040px; margin: 28px auto 70px; padding: 0 22px; }
+
+    /* ---------- shared card ---------- */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(6px);
+    }
+    h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.35; }
+    h2 { margin: 0 0 16px; font-size: 20px; }
+    .muted { color: var(--ink-2); font-size: 14px; }
+
+    /* ---------- buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 18px; border-radius: 999px;
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      font-size: 14px; cursor: pointer; font-family: inherit; transition: .2s;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-2px); box-shadow: var(--shadow); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; color: #fff; }
+    .btn-ghost { background: transparent; }
+    .btn-danger { color: #e74c3c; }
+    .btn-danger:hover { border-color: #e74c3c; }
+
+    /* ---------- tags / chips ---------- */
+    .chip {
+      display: inline-block; padding: 3px 12px; border-radius: 999px;
+      background: var(--milk); color: #b07a1f; font-size: 12px; font-weight: 600;
+      border: 1px solid rgba(255,159,67,.25);
+    }
+    .chip.green { background: #e8fbf0; color: #1e9e5a; border-color: rgba(46,204,113,.25); }
+    .chip.blue { background: #eaf4ff; color: #2f6fd6; border-color: rgba(116,185,255,.3); }
+
+    /* ---------- messages ---------- */
+    .messages { list-style: none; padding: 0; margin: 0 0 20px; }
+    .messages li {
+      background: #e8fbf0; border: 1px solid #b6f2d0; color: #146c43;
+      padding: 12px 16px; border-radius: 14px; margin-bottom: 10px; font-size: 14px;
+    }
+
+    /* ---------- forms ---------- */
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 14px; }
+    input[type="text"], input[type="password"], input[type="url"], input[type="search"], textarea {
+      width: 100%; padding: 12px 14px; border: 1.5px solid var(--line);
+      border-radius: 14px; font-size: 15px; font-family: inherit; background: #fff;
+      color: var(--ink); transition: .2s;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,159,67,.15); }
+    textarea { resize: vertical; }
+    .errorlist { color: #e74c3c; font-size: 13px; list-style: none; padding: 0; margin: 6px 0 0; }
+
+    /* ---------- pixel mascot icon ---------- */
+    .ico {
+      width: 18px; height: 18px; object-fit: cover;
+      border-radius: 4px; image-rendering: pixelated;
+      display: inline-block; vertical-align: -3px;
+      border: 1px solid rgba(74,59,42,.12);
+    }
+    .ico-lg { width: 26px; height: 26px; border-radius: 6px; vertical-align: -6px; }
+
+    .footer { text-align: center; color: var(--ink-2); font-size: 13px; margin-top: 34px; }
+    .footer .heart { color: var(--accent-2); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{% url 'blogs:home' %}">
+        <span class="avatar"><img src="{% static 'blogs/img/mascot.jpg' %}" alt="奶龙"></span>
+        <span>奶龙的小窝</span>
+      </a>
+      <nav class="nav">
+        {% if user.is_authenticated %}
+          <span class="user"><img class="ico" src="{% static 'blogs/img/mascot.png' %}" alt=""> {{ user.username }}</span>
+          <a class="pill pill-primary" href="{% url 'blogs:new_post' %}"><img class="ico" src="{% static 'blogs/img/mascot.png' %}" alt=""> 写新文章</a>
+          <a class="pill" href="{% url 'admin:index' %}">管理后台</a>
+          <form method="post" action="{% url 'blogs:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="pill">退出登录</button>
+          </form>
+        {% else %}
+          <a class="pill pill-primary" href="{% url 'blogs:login' %}"><img class="ico" src="{% static 'blogs/img/mascot.png' %}" alt=""> 登录</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+    <p class="footer">用 <span class="heart">❤</span> 和 Django 搭建 · 奶龙的小窝 · Project 3</p>
+  </main>
+</body>
+</html>

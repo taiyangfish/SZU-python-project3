@@ -1,0 +1,572 @@
+% ============================================================
+%  深圳大学实验报告模板（SZU Experiment Report Template）
+% This template can be modified according to the specific requirements of your experiment or project.
+% Produced by: Chao Fan and Kewei Ou, AI School of SZU
+% ============================================================
+
+\documentclass[a4paper,12pt]{article}
+
+% ----------------------------
+% 中文与字体支持
+% ----------------------------
+\usepackage{fontspec}    % 字体支持
+\usepackage{xeCJK}       % 中文字体支持
+\setCJKmainfont{Noto Serif CJK SC} % 设置中文字体（Overleaf自带Noto字体）
+
+% ----------------------------
+% 页面设置与常用宏包
+% ----------------------------
+\usepackage{geometry}    % 页面边距控制
+\geometry{left=1in, right=1in, top=1in, bottom=1in}
+
+\usepackage{longtable}   % 支持长表格
+\usepackage{graphicx}    % 插入图片
+\usepackage{fancyhdr}    % 页眉页脚控制
+\usepackage{tikz}        % 绘制框线等图形
+\usetikzlibrary{calc}    % 坐标计算
+\usepackage{verbatim}    % 显示代码块
+\usepackage{float}       % 控制图片浮动位置（[H]参数）
+
+% ----------------------------
+% 为填写实验内容补充的宏包与代码高亮样式（模板原有内容未改动）
+% ----------------------------
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}
+\setCJKmonofont{Noto Sans CJK SC} % 消除代码块中文字体的 \CJKttdefault 警告
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\lstlistingname}{代码}
+
+% 荧光高亮：在关键代码前后用 (*@\mk{...}@*) 包裹
+\definecolor{hlbg}{RGB}{255,236,130}
+\newcommand{\mk}[1]{{\setlength{\fboxsep}{1pt}\colorbox{hlbg}{\ttfamily\small #1}}}
+
+\definecolor{codebg}{RGB}{253,250,243}
+\definecolor{codeframe}{RGB}{226,214,192}
+\definecolor{codegray}{RGB}{140,130,115}
+\definecolor{codekw}{RGB}{196,62,92}
+\definecolor{codestr}{RGB}{31,128,84}
+\definecolor{codecomment}{RGB}{138,122,100}
+\definecolor{codeink}{RGB}{74,59,42}
+
+\lstdefinestyle{py}{
+  language=Python,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestr},
+  identifierstyle=\color{codeink},
+  numbers=left,
+  numberstyle=\tiny\color{codegray},
+  numbersep=8pt,
+  frame=single,
+  rulecolor=\color{codeframe},
+  framerule=0.4pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=flexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=4,
+  extendedchars=true,
+  escapeinside={(*@}{@*)},
+  captionpos=b,
+  xleftmargin=1.2em,
+  framexleftmargin=1.2em,
+  aboveskip=8pt,
+  belowskip=8pt,
+}
+
+\lstdefinestyle{html}{
+  language=HTML,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestr},
+  numbers=left,
+  numberstyle=\tiny\color{codegray},
+  numbersep=8pt,
+  frame=single,
+  rulecolor=\color{codeframe},
+  framerule=0.4pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=flexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=2,
+  extendedchars=true,
+  escapeinside={(*@}{@*)},
+  captionpos=b,
+  xleftmargin=1.2em,
+  framexleftmargin=1.2em,
+  aboveskip=8pt,
+  belowskip=8pt,
+}
+
+% ----------------------------
+% 页眉页脚设置
+% ----------------------------
+% \pagestyle{fancy}
+\fancyhf{} % 清空默认页眉页脚
+% \fancyhead[L]{深圳大学实验报告} % 左侧页眉文字
+\fancyhead[C]{} % 中间空
+\fancyhead[R]{} % 右侧空
+
+% ============================================================
+%                      文档开始
+% ============================================================
+
+\begin{document}
+
+% ============================================================
+% 封面页（模板原样，仅填写空白处）
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    \Huge{\textbf{深 \ 圳 \ 大 \ 学 \ 实 验  \ 报 \ 告}}\\[1.5cm]
+    
+    {\Large\textbf{课程名称}\quad\underline{\makebox[8cm][c]{Python程序设计}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{项目名称}}
+\underline{\makebox[8cm][c]{基于 Django 的个人博客网站}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{学 \quad \quad 院}}
+\underline{\makebox[8cm][c]{人工智能学院}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{专 \quad \quad 业}}
+\underline{\makebox[8cm][c]{人工智能}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{指导教师}}
+\underline{\makebox[8cm][c]{舒婷}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{报 \quad 告 \quad 人}}
+\underline{\makebox[3cm][c]{Dawn}}
+\hspace{0.5cm}
+\textbf{学号}
+\underline{\makebox[3cm][c]{}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{实验时间}}
+\underline{\makebox[8cm][c]{2026 年 12 月}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{提交时间}}
+\underline{\makebox[8cm][c]{2026 年 12 月 25 日}}}\\[1.5cm]
+
+    \vfill
+    \Large{\textbf{教务处制}}
+\end{titlepage}
+
+\newpage
+
+% ============================================================
+% 正文部分（保留模板原有五个一级标题，仅在标题下填写内容）
+% ============================================================
+% Experiment Objectives
+\section{Objectives}
+
+本实验对应课程项目三“Web 开发——个人博客”，目标是用 Python 与 Django 独立完成一个
+结构规范、功能完整、界面美观的个人博客网站，并形成规范的工程习惯。具体目标如下：
+
+\begin{enumerate}[leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{掌握 Django 基本开发流程}：完成项目与应用创建、模型设计、数据库迁移、
+        路由、视图与模板渲染，理解 MTV 分层思想。
+  \item \textbf{实现公开可读的博客}：首页展示自我介绍与按日期排列的文章列表，
+        访客无需登录即可阅读全部文章正文。
+  \item \textbf{实现登录与文章管理}：登录用户可发布文章，系统自动将 \texttt{owner}
+        设为当前用户；作者编辑时更新同一篇文章，而非新建记录。
+  \item \textbf{实现对象级权限控制}：编辑视图在处理表单\textbf{之前}比对当前用户与
+        \texttt{owner}，不一致立即返回 403，阻止他人篡改。
+  \item \textbf{提升界面与工程质量}：用 CSS 变量、渐变、玻璃拟态、动画与响应式布局
+        构建“奶龙”主题界面；编写自动化测试、依赖清单与 README，保证可复现运行。
+\end{enumerate}
+
+% Experiment Process
+\section{Overview}
+
+本项目采用 Django 服务端渲染方案，不引入前端框架，样式全部写在模板中，图片作为静态资源本地提供。
+技术选型见表~\ref{tab:stack}。
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{技术选型与运行环境}
+  \label{tab:stack}
+  \begin{tabular}{p{3.4cm}p{9.6cm}}
+    \toprule
+    \textbf{项目} & \textbf{内容} \\
+    \midrule
+    开发语言 / 框架 & Python 3.14、Django 5.2.20 \\
+    数据库 / 模板引擎 & SQLite（\texttt{db.sqlite3}）、Django Template Language \\
+    前端技术 & HTML5、原生 CSS3（变量、渐变、Grid、Flexbox、动画、媒体查询） \\
+    认证与后台 & Django 内置认证（\texttt{LoginView} / \texttt{login\_required}）、Django Admin \\
+    测试与依赖 & Django \texttt{TestCase}（17 项）、\texttt{requirements.txt}、\texttt{.gitignore} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+项目按“配置与代码分离、模板与静态资源随应用管理”组织：\texttt{Blog/} 存 settings 与根路由；
+\texttt{blogs/} 存模型、表单、视图、路由、后台、测试与 \texttt{seed\_posts} 命令；
+模板与图片分别放在 \texttt{blogs/templates/blogs/} 与 \texttt{blogs/static/blogs/img/}。
+
+系统流程：访客请求首页或详情页时直接查询 SQLite 并渲染模板，无需登录；一旦访问新建、编辑或删除，
+\texttt{@login\_required} 将未登录用户重定向到登录页；登录后的写操作再由视图校验作者身份，
+非作者返回 403，作者本人才能写库。页面路由与功能对照见表~\ref{tab:routes}。
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{页面路由与功能对照}
+  \label{tab:routes}
+  \begin{tabular}{p{4.5cm}p{3.0cm}p{5.5cm}}
+    \toprule
+    \textbf{路由} & \textbf{视图} & \textbf{说明} \\
+    \midrule
+    \texttt{/} & \texttt{home} & 公开首页：自我介绍、统计、精选、搜索与分类筛选 \\
+    \texttt{/posts/<int:pk>/} & \texttt{post\_detail} & 公开详情页：全文阅读、阅读量自增、相关文章 \\
+    \texttt{/posts/new/} & \texttt{new\_post} & 登录后可访问，新建文章并绑定当前用户 \\
+    \texttt{/posts/<int:pk>/edit/} & \texttt{edit\_post} & 作者编辑已有文章，非作者 403 \\
+    \texttt{/posts/<int:pk>/delete/} & \texttt{delete\_post} & 作者删除文章（仅 POST），非作者 403 \\
+    \texttt{/login/}、\texttt{/logout/} & \texttt{BlogLoginView} 等 & 定制模板的登录与登出 \\
+    \texttt{/admin/} & \texttt{admin.site.urls} & 管理后台，仅超级用户可进入 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% Implementation Details
+\section{Implementations}
+
+下面按“模型 $\rightarrow$ 表单 $\rightarrow$ 视图 $\rightarrow$ 权限与路由 $\rightarrow$ 前端样式 $\rightarrow$
+后台与测试”的顺序，只摘取最能体现设计意图的关键语句（<u>黄色荧光底色标注</u>）并概述思路，
+结合网站运行截图说明页面元素与代码的对应关系。
+
+\textbf{（1）数据模型设计。}
+\texttt{BlogPost} 保留作业要求的四个必选字段，并扩展摘要、分类、阅读量、封面与精选标记，见表~\ref{tab:fields}。
+创建时间由 \mk{auto\_now\_add=True} 自动写入，作者通过 \mk{models.ForeignKey} 指向系统用户，
+默认排序 \mk{ordering} 设为 \texttt{["-date\_added"]}，使首页天然“最新在前”。
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{\texttt{BlogPost} 模型字段说明}
+  \label{tab:fields}
+  \begin{tabular}{p{2.5cm}p{4.3cm}p{1.9cm}p{4.6cm}}
+    \toprule
+    \textbf{字段名} & \textbf{字段类型} & \textbf{是否必填} & \textbf{说明} \\
+    \midrule
+    \texttt{title} & \texttt{CharField(200)} & 是 & 文章标题 \\
+    \texttt{text} & \texttt{TextField} & 是 & 文章完整正文 \\
+    \texttt{summary} & \texttt{CharField(200)} & 否 & 首页卡片摘要，留空自动截取正文前 200 字 \\
+    \texttt{category} & \texttt{CharField(50)} & 否 & 文章分类，用于侧栏导航与筛选 \\
+    \texttt{views} & \texttt{PositiveIntegerField} & 默认 0 & 阅读量，访问详情页时自增 \\
+    \texttt{cover} & \texttt{URLField} & 否 & 预留的封面图外链 \\
+    \texttt{is\_featured} & \texttt{BooleanField} & 默认否 & 是否显示在首页“精选文章”区域 \\
+    \texttt{date\_added} & \texttt{DateTimeField} & 自动 & 创建时间，\texttt{auto\_now\_add=True} 自动写入 \\
+    \texttt{owner} & \texttt{ForeignKey(User)} & 是 & 作者，关联系统用户，级联删除 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{lstlisting}[style=py, caption={模型关键语句（\texttt{blogs/models.py}）}]
+    date_added = models.DateTimeField((*@\mk{auto\_now\_add=True}@*))
+    (*@\mk{ordering}@*) = ["-date\_added"]   # Meta 默认按发布时间倒序
+\end{lstlisting}
+
+\textbf{实现思路：}\texttt{owner} 用外键而非用户名字符串，便于 \texttt{post.owner != request.user}
+直接比较，\texttt{on\_delete=CASCADE} 保证删除用户时一并清理文章；创建时间由数据库写入，前端无法伪造；
+\texttt{display\_summary()} 在摘要为空时截取正文前 200 字，避免卡片出现空白摘要。
+
+\textbf{（2）表单字段白名单。}
+新建与编辑分别使用 \texttt{NewPostForm} 与 \texttt{EditPostForm} 两个独立表单类（共用白名单基类）：
+
+\begin{lstlisting}[style=py, caption={表单字段白名单（\texttt{blogs/forms.py}）}]
+        (*@\mk{fields = [...]}@*)   # title / category / summary / cover / text
+\end{lstlisting}
+
+\textbf{实现思路：}只有五个内容字段允许提交，\texttt{owner}、\texttt{date\_added}、\texttt{views}、
+\texttt{is\_featured} 全部由服务器维护；即使 POST 中手工塞入 \texttt{owner=1} 也会被忽略。
+
+\textbf{（3）公开首页视图。}
+\texttt{home()} 不加登录装饰器，一次查询完成“预取作者 + 搜索 + 分类筛选 + 聚合统计”：
+
+\begin{lstlisting}[style=py, caption={首页查询与统计（\texttt{blogs/views.py}）}]
+    posts = BlogPost.objects.(*@\mk{select\_related("owner")}@*).all()
+    total_views = BlogPost.objects.aggregate(s=(*@\mk{Sum("views")}@*))["s"] or 0
+\end{lstlisting}
+
+\textbf{实现思路与页面对照：}\texttt{select\_related("owner")} 一次 JOIN 出作者，避免模板循环时
+N+1 次查询；搜索与分类在同一查询集上叠加 \texttt{filter()}，故 \texttt{/?q=奶龙\&category=学习笔记}
+可共存且只执行一次 SELECT。首页统计条来自 \texttt{count()}、\texttt{Sum("views")} 与
+\texttt{annotate()}；右侧栏分类链接对应 \texttt{?category=}；英雄区“你好，我是 Dawn”来自常量
+\texttt{AUTHOR\_NAME}。
+
+\textbf{（4）文章详情页与阅读量统计。}
+详情页公开可读，阅读量在数据库层原子自增：
+
+\begin{lstlisting}[style=py, caption={阅读量原子自增（\texttt{blogs/views.py}）}]
+    BlogPost.objects.filter(pk=pk).update(
+        (*@\mk{views=F("views") + 1}@*))
+\end{lstlisting}
+
+\textbf{实现思路与截图对照：}\texttt{F("views") + 1} 生成 \texttt{UPDATE ... SET views = views + 1}
+在数据库端执行，并发访问不会互相覆盖计数；\texttt{get\_object\_404} 让无效编号返回 404；
+\texttt{related} 取同分类至多 3 篇作为相关文章。图~\ref{fig:detail} 为访客视角详情页：分类标签、
+作者 Dawn、发布时间与阅读量来自模型字段，正文保留换行并首字下沉；底部只有“登录后编辑”，
+真正的安全保障仍是服务端的 403 校验。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.68\linewidth]{figs/detail.png}
+  \caption{文章详情页：分类标签、作者/时间/阅读量、首字下沉正文与相关文章}
+  \label{fig:detail}
+\end{figure}
+
+\textbf{（5）新建文章：自动绑定当前登录用户。}
+\texttt{@login\_required} 先把访客重定向到登录页并带 \texttt{next} 参数；处理 POST 时先生成
+未落库对象，再补上作者：
+
+\begin{lstlisting}[style=py, caption={新建时绑定作者（\texttt{blogs/views.py}）}]
+            post = (*@\mk{form.save(commit=False)}@*)
+            (*@\mk{post.owner = request.user}@*); post.save()
+\end{lstlisting}
+
+\textbf{实现思路：}\texttt{commit=False} 只创建对象不写库，才有机会把 \texttt{owner} 设为当前用户；
+若直接 \texttt{form.save()}，因 \texttt{owner} 不在白名单中会因非空外键缺失报错。保存后经
+\texttt{messages} 提示并 302 重定向到详情页，遵循 POST—重定向—GET，刷新不会重复发帖。
+
+\textbf{（6）编辑文章：权限检查先于表单处理。}
+这是作业核心考点，作者校验必须放在任何表单逻辑之前：
+
+\begin{lstlisting}[style=py, caption={编辑前越权校验（\texttt{blogs/views.py}）}]
+    (*@\mk{if post.owner != request.user:}@*)
+        return HttpResponseForbidden(...)  # 403
+    form = EditPostForm(request.POST, (*@\mk{instance=post}@*))
+\end{lstlisting}
+
+\textbf{实现思路：}无论 GET 还是伪造 POST，非作者一律直接 403，连编辑表单都打不开；
+\texttt{instance=post} 使 \texttt{form.save()} 执行 UPDATE 而非 INSERT，主键、作者与创建时间
+全部不变，403 响应还会回显当前账号与文章作者便于双账号演示。删除视图同样先校验 \texttt{owner}，
+并用 \texttt{@require\_POST} 防止 GET 误删。各身份响应见表~\ref{tab:verify}。
+
+\textbf{（7）登录、路由与前端样式。}
+登录复用 Django 内置 \texttt{LoginView}，只设置 \mk{template\_name} 指向 \texttt{blogs/login.html}
+与 \mk{redirect\_authenticated\_user}（已登录用户直接跳首页），自带 CSRF 与错误提示；
+路由声明 \mk{app\_name = "blogs"}，模板用 \texttt{\{\% url 'blogs:xxx' \%\}} 反查，
+\mk{\textless int:pk\textgreater} 只匹配整数。图~\ref{fig:login} 为登录页真实截图：
+居中窄卡片、圆形 3D 奶龙头像、“欢迎回来”与渐变按钮。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figs/login.png}
+  \caption{登录页：居中卡片、圆形奶龙头像与统一风格的表单控件}
+  \label{fig:login}
+\end{figure}
+
+前端样式基于公共模板 \texttt{base.html}，其余页面通过 \texttt{\{\% extends "blogs/base.html" \%\}} 继承。
+要点如下：
+\begin{enumerate}[leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{主题变量与背景}：颜色抽成 \texttt{:root} 变量（\mk{-{}-milk}、\mk{-{}-accent}、
+        \mk{-{}-accent-2}、\mk{-{}-ink}），换主题只改变量；背景叠加径向与线性渐变，
+        用 \mk{background-attachment} 固定。
+  \item \textbf{玻璃顶栏与胶囊按钮}：顶栏 \mk{position: sticky} 吸顶、\mk{backdrop-filter} 毛玻璃；
+        按钮圆角 999 像素，悬停 \mk{transform: translateY} 上浮并浮现阴影。
+  \item \textbf{英雄区与卡片}：两栏 Grid（\mk{grid-template-columns}）配 \mk{background-clip: text}
+        渐变名字与 \mk{animation: float} 浮动奶龙；首页“主栏 + 290 像素侧栏”双栏，
+        \texttt{\{\% empty \%\}} 区分无结果与暂无文章，\texttt{@media (max-width: 820px)} 适配手机。
+  \item \textbf{正文与素材分工}：详情页 \texttt{white-space: pre-wrap} 保留换行，
+        \texttt{::first-letter} 配 \mk{font-size: 2.2em} 实现首字下沉（见图~\ref{fig:detail}）；
+        \texttt{mascot.jpg} 为 3D 主形象，\texttt{mascot.png} 是像素睡觉奶龙，以
+        \mk{image-rendering} 保持颗粒感，替换全站原先 33 处 emoji 小图标。
+\end{enumerate}
+
+\textbf{（8）后台管理与自动化测试。}
+后台用 \texttt{@admin.register(BlogPost)} 注册文章，\mk{list\_editable} 允许列表页直接勾选精选，
+\mk{readonly\_fields} 把创建时间与阅读量设为只读；\texttt{python manage.py seed\_posts}
+幂等创建演示账号与 6 篇示例文章（作者均为 Dawn）。\texttt{blogs/tests.py} 编写 17 项自动化测试，
+越权测试的关键断言：
+
+\begin{lstlisting}[style=py, caption={越权编辑测试关键断言（\texttt{blogs/tests.py}）}]
+    (*@\mk{assertEqual(response.status\_code, 403)}@*)
+\end{lstlisting}
+
+\textbf{实现思路：}先用 \texttt{force\_login()} 以另一账号登录，再向他人文章发起 POST，
+既断言 403，又用 \texttt{refresh\_from\_db()} 确认标题与正文未被篡改。
+
+\section{Results}
+
+在项目目录执行 \texttt{python manage.py runserver}，终端输出
+“Starting development server at http://127.0.0.1:8000/”；浏览器访问该地址即可看到首页，
+点开文章见图~\ref{fig:detail}，未登录点登录见图~\ref{fig:login}。
+\texttt{python manage.py check} 返回 \texttt{System check identified no issues (0 silenced.)}；
+\texttt{python manage.py test blogs} 显示 \texttt{Found 17 test(s)} 与 \texttt{OK}。
+数据库为 6 篇文章、3 个分类，作者均为 Dawn，总阅读量由 \texttt{Sum("views")} 实时聚合。
+权限场景逐项验证见表~\ref{tab:verify}。
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{权限场景验证结果}
+  \label{tab:verify}
+  \begin{tabular}{p{4.4cm}p{4.0cm}p{5.6cm}}
+    \toprule
+    \textbf{验证场景} & \textbf{预期结果} & \textbf{实际结果} \\
+    \midrule
+    访客访问首页 & 200，可读介绍与文章列表 & 200，介绍、统计、文章列表均正常显示 \\
+    访客阅读全文 & 200，无需登录 & 200，正文完整显示，阅读量加 1 \\
+    访客点击新建并提交 & 跳转登录页，不写库 & 302 跳转登录页，文章数量不变 \\
+    作者登录后发布新文章 & 保存为新文章，作者为本人 & 302 跳转详情，新文章作者自动为当前用户 \\
+    作者修改自己的文章 & 更新同一篇，作者与时间不变 & 同一主键更新，标题与正文生效，作者与时间保留 \\
+    他人尝试打开/提交编辑 & 拒绝修改 & 返回 403，文章内容保持原样 \\
+    他人尝试删除 & 拒绝删除 & 返回 403，文章仍存在 \\
+    超级用户访问后台 & 可进入 & 200 正常进入 \\
+    普通用户访问后台 & 被拒绝 & 302 跳转后台登录页 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{运行网站证据（对应作业任务书第 5 页的三项证据要求）。}
+以下三图均直接从本地运行网站截取，未做后期合成；演示使用 \texttt{mina}、\texttt{kai}
+两个普通账号与未登录会话，演示结束后已删除临时文章，数据库恢复为 6 篇。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\linewidth]{figs/evidence_home.png}
+  \caption{证据一：访客视角的公开首页，可见作者自我介绍、6 篇文章及其发布日期、统计与分类侧栏}
+  \label{fig:evidence_home}
+\end{figure}
+
+图~\ref{fig:evidence_home} 对应“展示带日期文章的公开首页”：未登录即可看到“你好，我是 Dawn”
+的自我介绍、按 \texttt{-date\_added} 倒序排列的 6 篇文章及日期，点“阅读全文”进入详情页。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.52\linewidth]{figs/evidence_edit_saved.png}
+  \caption{证据二：作者 mina 编辑并保存后的同一篇文章，标题已更新且作者仍为 mina}
+  \label{fig:evidence_edit}
+\end{figure}
+
+图~\ref{fig:evidence_edit} 对应“作者保存的编辑结果”：\texttt{mina} 发布短文并把标题改为
+“权限演示：Mina 已保存的编辑结果”，保存后跳回同一主键详情页，作者仍为 \texttt{mina}，
+按钮区出现“编辑这篇文章”与“删除”，证明 \texttt{instance=post} 执行的是更新而非新建。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\linewidth]{figs/evidence_denied.png}
+  \caption{证据三：kai 尝试编辑 mina 的文章时服务端返回 HTTP 403，且回显当前账号与文章作者}
+  \label{fig:evidence_denied}
+\end{figure}
+
+图~\ref{fig:evidence_denied} 对应“不同账号尝试同样编辑的结果”：\texttt{kai} 访问同一编辑地址时，
+\texttt{edit\_post()} 在处理表单之前返回 403，页面显示“当前登录账号 kai 不是作者 mina”，
+数据库内容保持原样。
+
+项目用 \texttt{requirements.txt} 锁定依赖（\texttt{Django==5.2.20}），\texttt{.gitignore} 忽略数据库与缓存；
+\texttt{README.md} 给出完整运行步骤：
+
+\Needspace{5\baselineskip}
+\begin{verbatim}
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_posts    # 可选：生成演示账号与示例文章
+python manage.py runserver
+\end{verbatim}
+
+此外提供 \texttt{.vscode/} 配置与 \texttt{启动博客.bat}，并让 \texttt{manage.py} 无参数时
+自动补上 \texttt{runserver}，方便在 VS Code 中直接启动。
+
+\section{Discussion}
+
+\textbf{设计亮点。}
+（1）\textbf{权限校验位置正确}：编辑视图在表单处理前比对作者，非作者连编辑页都打不开，也堵住伪造 POST；
+删除视图还要求 POST 与 CSRF。（2）\textbf{字段白名单}：只暴露内容字段，作者、时间与阅读量由服务器维护。
+（3）\textbf{并发安全与性能}：阅读量用 \texttt{F("views") + 1} 原子自增，\texttt{select\_related} 减少查询。
+（4）\textbf{主题化界面}：CSS 变量统一色板，配合渐变、玻璃拟态、动画、首字下沉与响应式栅格，
+3D 奶龙与像素小图标各司其职。（5）\textbf{测试保障}：17 项测试覆盖全部权限规则，可随时回归验证。
+
+\textbf{不足与改进方向。}
+（1）尚未开放注册，账号需后台或命令行创建；（2）列表未分页，文章增多时应使用 \texttt{Paginator}；
+（3）搜索仅 \texttt{icontains} 包含匹配，可引入全文检索；（4）\texttt{cover} 已预留但卡片暂用统一渐变封面；
+（5）正文为纯文本，后续可引入 Markdown 与 XSS 过滤；（6）阅读量未做同会话去重；
+（7）默认 SQLite 与 DEBUG，正式部署应关闭 DEBUG、配置域名密钥并改用生产级数据库与 WSGI 服务器。
+
+\textbf{个人贡献。}
+本实验的项目分析、数据库建模、表单与视图编写、权限控制、前端模板与样式设计、演示数据准备、
+自动化测试编写及报告撰写均由本人独立完成。其中补充了删除视图的 \texttt{@require\_POST} 限制、
+数据库端阅读量原子自增，自主设计了“奶龙”主题配色与主形象/像素图标体系，并编写
+\texttt{seed\_posts} 命令以便一键复现演示环境。
+
+\textbf{实验心得。}
+通过本次实验，我完整经历了 Web 项目从需求分析、建模、视图与权限设计、界面美化到测试与工程化的全过程，
+对 Django 的 MTV 架构有了更直观的理解。印象最深的是权限设计：可靠的权限控制不能只靠模板隐藏按钮，
+而必须在服务端每个入口尽早校验；用自动化测试构造不同账号请求，能直观验证系统是否安全。
+前端部分也让我体会到 CSS 变量、Grid 与少量动画就能显著提升界面质感。
+
+\newpage
+
+% ============================================================
+% 批阅与成绩评定页（模板原样保留）
+% ============================================================
+
+% 绘制正文外框（包含批阅区域）
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[thick] 
+    ($(current page.north west)+(2cm,-3cm)$) 
+    rectangle 
+    ($(current page.south east)+(-2cm,3.5cm)$);
+\end{tikzpicture}
+
+\vspace{1cm}
+
+% 批阅区
+\noindent \textbf{指导教师批阅意见：}
+\vspace{6cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent \textbf{成绩评定：}
+\vspace{2cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent
+\hfill
+\textbf{指导教师签字：}\quad\quad\quad\quad\quad\\[0.5cm]
+
+\hfill
+\textbf{年}\quad\quad
+\textbf{月}\quad\quad
+\textbf{日}\quad
+
+\vspace{1cm}
+
+% 备注部分
+\noindent \textbf{备注：}
+
+% 框外的注释
+\begin{tikzpicture}[remember picture, overlay]
+  \node[
+    anchor=north west,
+    inner sep=0pt,
+    text width=\dimexpr\paperwidth-4cm\relax
+  ] at ($(current page.south west)+(2cm,3.1cm)$) {
+    \begin{minipage}{\dimexpr\paperwidth-4cm\relax}
+      \small
+      \noindent
+      \textbf{注：}\;1、报告内的项目或内容设置，可根据实际情况加以调整和补充。\\[0.2cm]
+      \phantom{\textbf{注：}\;}2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。
+    \end{minipage}
+  };
+\end{tikzpicture}
+
+% ============================================================
+%                      文档结束
+% ============================================================
+
+\end{document}

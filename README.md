@@ -1,7 +1,6 @@
 # 个人博客（Project 3 · Django）
 
 深圳大学《Python 程序设计》项目三：基于 Django 的个人博客网站。  
-GitHub 仓库：<https://github.com/taiyangfish/SZU-python-project3>
 
 ## 1. 环境要求
 
